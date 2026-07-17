@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>A Special Birthday Premiere — Abhiiiiii</title>
+<meta name="description" content="A cinematic birthday surprise, especially for Abhiiiiii.">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Marcellus&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- AOS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= CUSTOM CURSOR / ATMOSPHERE ================= -->
+<div class="grain-overlay" aria-hidden="true"></div>
+<canvas id="constellation-canvas" aria-hidden="true"></canvas>
+
+<!-- ================= SCROLL PROGRESS ================= -->
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollProgressBar"></div></div>
+
+<!-- ================================================================
+     CINEMATIC INTRO
+================================================================= -->
+<section id="intro" class="intro">
+  <div class="intro__particles" id="introParticles" aria-hidden="true"></div>
+  <div class="intro__spotlight" aria-hidden="true"></div>
+
+  <div class="intro__stage">
+    <p class="intro__line intro__line--1" data-intro-line>A Special Birthday Premiere</p>
+    <p class="intro__line intro__line--2" data-intro-line>❤️ Featuring ❤️</p>
+
+    <div class="intro__name-wrap" data-intro-line>
+      <h1 class="intro__name">
+        <span class="intro__sparkle intro__sparkle--left">✨</span>
+        Abhiiiiii
+        <span class="intro__sparkle intro__sparkle--right">✨</span>
+      </h1>
+      <div class="intro__flare" aria-hidden="true"></div>
+    </div>
+
+    <p class="intro__subtitle" data-intro-line>Today the world celebrates someone truly beautiful.</p>
+
+    <button class="btn btn--gold intro__cta" id="startShowBtn" data-intro-line>
+      <span>🎁 Start The Birthday Surprise</span>
+    </button>
+  </div>
+
+  <div class="intro__vignette" aria-hidden="true"></div>
+</section>
+
+<!-- ================================================================
+     MAIN EXPERIENCE (hidden until intro finishes)
+================================================================= -->
+<main id="mainExperience" class="main-experience">
+
+  <!-- FLOATING MUSIC PLAYER -->
+  <div class="music-player" id="musicPlayer">
+    <audio id="bgAudio" src="assets/music.mp3" loop preload="none"></audio>
+    <button class="music-player__toggle" id="musicToggle" aria-label="Play music">
+      <i class="fa-solid fa-play" id="musicIcon"></i>
+    </button>
+    <div class="music-player__body">
+      <div class="music-player__title">Our Song</div>
+      <div class="music-player__progress"><div class="music-player__progress-bar" id="musicProgress"></div></div>
+      <div class="music-player__controls">
+        <button id="muteToggle" aria-label="Mute"><i class="fa-solid fa-volume-high" id="muteIcon"></i></button>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.6" aria-label="Volume">
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero" class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__hearts" id="heroHearts" aria-hidden="true"></div>
+    <div class="hero__stars" aria-hidden="true"></div>
+
+    <div class="glass-card hero__card" data-aos="zoom-in" data-aos-duration="1000">
+      <p class="eyebrow">Now Premiering</p>
+      <h2 class="hero__typed-1"><span id="typed1"></span></h2>
+      <p class="hero__typed-2"><span id="typed2"></span></p>
+      <button class="btn btn--outline hero__cta" id="openHeartBtn">💖 Open My Heart</button>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ============ LOVE COUNTER ============ -->
+  <section id="counter" class="counter">
+    <p class="eyebrow" data-aos="fade-up">Since The Story Began</p>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">A Love Still Counting</h2>
+
+    <div class="counter__grid">
+      <div class="counter__card" data-aos="fade-up" data-aos-delay="0">
+        <i class="fa-solid fa-calendar-heart counter__icon"></i>
+        <div class="counter__number" data-target="0" id="countDays">0</div>
+        <div class="counter__label">Days Since We Met</div>
+      </div>
+      <div class="counter__card" data-aos="fade-up" data-aos-delay="100">
+        <i class="fa-solid fa-clock counter__icon"></i>
+        <div class="counter__number" data-target="0" id="countHours">0</div>
+        <div class="counter__label">Hours Together</div>
+      </div>
+      <div class="counter__card" data-aos="fade-up" data-aos-delay="200">
+        <i class="fa-solid fa-images counter__icon"></i>
+        <div class="counter__number" data-target="248" id="countMemories">0</div>
+        <div class="counter__label">Beautiful Memories</div>
+      </div>
+      <div class="counter__card" data-aos="fade-up" data-aos-delay="300">
+        <i class="fa-solid fa-infinity counter__icon"></i>
+        <div class="counter__number counter__number--infinite" id="countInfinite">∞</div>
+        <div class="counter__label">Infinite Love ❤️</div>
+      </div>
+    </div>
+    <p class="counter__note">Set our real meeting date in <code>script.js</code> (search for <code>MET_DATE</code>) to make the first two counters count up automatically.</p>
+  </section>
+
+  <!-- ============ MEMORY GALLERY ============ -->
+  <section id="gallery" class="gallery">
+    <p class="eyebrow" data-aos="fade-up">Frame By Frame</p>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Memory Gallery</h2>
+
+    <div class="gallery__grid">
+      <figure class="gallery__card" data-tilt data-aos="fade-up" data-aos-delay="0">
+        <div class="gallery__img-wrap">
+          <img src="assets/photo1.jpg" alt="A cherished memory" loading="lazy"
+               onerror="this.closest('.gallery__card').classList.add('gallery__card--placeholder')">
+          <div class="gallery__shine" aria-hidden="true"></div>
+        </div>
+        <figcaption>“The day my life became beautiful.”</figcaption>
+      </figure>
+
+      <figure class="gallery__card" data-tilt data-aos="fade-up" data-aos-delay="100">
+        <div class="gallery__img-wrap">
+          <img src="assets/photo2.jpg" alt="A cherished memory" loading="lazy"
+               onerror="this.closest('.gallery__card').classList.add('gallery__card--placeholder')">
+          <div class="gallery__shine" aria-hidden="true"></div>
+        </div>
+        <figcaption>“Your smile is my favorite place.”</figcaption>
+      </figure>
+
+      <figure class="gallery__card" data-tilt data-aos="fade-up" data-aos-delay="200">
+        <div class="gallery__img-wrap">
+          <img src="assets/photo3.jpg" alt="A cherished memory" loading="lazy"
+               onerror="this.closest('.gallery__card').classList.add('gallery__card--placeholder')">
+          <div class="gallery__shine" aria-hidden="true"></div>
+        </div>
+        <figcaption>“Every memory with you is priceless.”</figcaption>
+      </figure>
+
+      <figure class="gallery__card" data-tilt data-aos="fade-up" data-aos-delay="300">
+        <div class="gallery__img-wrap">
+          <img src="assets/photo4.jpg" alt="A cherished memory" loading="lazy"
+               onerror="this.closest('.gallery__card').classList.add('gallery__card--placeholder')">
+          <div class="gallery__shine" aria-hidden="true"></div>
+        </div>
+        <figcaption>“My forever favorite person.”</figcaption>
+      </figure>
+    </div>
+    <p class="gallery__note">Drop your own images into <code>assets/</code> named <code>photo1.jpg</code> – <code>photo4.jpg</code> — no code changes needed.</p>
+  </section>
+
+  <!-- ============ BIRTHDAY WISHES (GIFT BOX) ============ -->
+  <section id="wishes" class="wishes">
+    <div class="wishes__inner">
+      <p class="eyebrow" data-aos="fade-up">A Little Something</p>
+      <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Birthday Wishes</h2>
+
+      <div class="gift" id="giftBox" data-aos="zoom-in" data-aos-delay="150">
+        <div class="gift__box">
+          <div class="gift__lid"></div>
+          <div class="gift__base"></div>
+          <div class="gift__ribbon-v"></div>
+          <div class="gift__ribbon-h"></div>
+          <div class="gift__bow">🎀</div>
+        </div>
+        <button class="btn btn--gold gift__cta" id="openGiftBtn">🎁 Open Birthday Wishes</button>
+      </div>
+
+      <div class="wishes__message" id="wishesMessage">
+        <h3>Happy Birthday My Dearest Abhiiiiii ❤️</h3>
+        <p>Today is all about celebrating the amazing person you are.</p>
+        <p>Thank you for making my life brighter.<br>
+           Thank you for every smile.<br>
+           Thank you for every laugh.<br>
+           Thank you for every beautiful memory.</p>
+        <p>May this birthday bring you happiness, peace, success, good health, and every dream you wish for.</p>
+        <p class="wishes__emphasis">You deserve endless love.<br>Happy Birthday My Love. ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BIRTHDAY LETTER ============ -->
+  <section id="letter" class="letter">
+    <p class="eyebrow" data-aos="fade-up">From My Heart To Yours</p>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">A Letter For You</h2>
+
+    <div class="envelope" id="envelope" data-aos="fade-up" data-aos-delay="150">
+      <div class="envelope__flap"></div>
+      <div class="envelope__body">
+        <i class="fa-solid fa-heart envelope__seal"></i>
+      </div>
+      <p class="envelope__hint">Tap to open</p>
+
+      <div class="letter__paper" id="letterPaper">
+        <p class="letter__salutation">Dear Abhiiiiii,</p>
+        <p>From the moment you entered my life, everything became brighter.</p>
+        <p>Your smile has the power to turn ordinary moments into unforgettable memories.</p>
+        <p>You have given me countless reasons to smile, dream, and believe in love.</p>
+        <p>On your birthday, I simply want to thank you for being the amazing person you are.</p>
+        <p>I hope every dream in your heart becomes reality.<br>
+           May happiness always follow you.<br>
+           May success always find you.<br>
+           May your smile never disappear.</p>
+        <p>No matter where life takes us, you'll always hold a special place in my heart.</p>
+        <p class="letter__closing">Happy Birthday, My Princess.</p>
+        <p class="letter__signature">With endless love,<br>❤️ Forever Yours</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REASONS I LOVE YOU ============ -->
+  <section id="reasons" class="reasons">
+    <p class="eyebrow" data-aos="fade-up">A Short, Incomplete List</p>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Reasons Why I Love You</h2>
+
+    <div class="reasons__grid">
+      <div class="reasons__card" data-aos="fade-up" data-aos-delay="0"><i class="fa-solid fa-face-smile-beam"></i><h3>Your Beautiful Smile</h3></div>
+      <div class="reasons__card" data-aos="fade-up" data-aos-delay="80"><i class="fa-solid fa-heart-circle-check"></i><h3>Your Caring Heart</h3></div>
+      <div class="reasons__card" data-aos="fade-up" data-aos-delay="160"><i class="fa-solid fa-dove"></i><h3>Your Kindness</h3></div>
+      <div class="reasons__card" data-aos="fade-up" data-aos-delay="240"><i class="fa-solid fa-star"></i><h3>Your Cute Attitude</h3></div>
+      <div class="reasons__card reasons__card--wide" data-aos="fade-up" data-aos-delay="320"><i class="fa-solid fa-infinity"></i><h3>Everything About You ❤️</h3></div>
+    </div>
+  </section>
+
+  <!-- ============ DREAM SKY ============ -->
+  <section id="dreamsky" class="dreamsky">
+    <p class="eyebrow" data-aos="fade-up">Make A Wish On Every One</p>
+    <h2 class="section-title section-title--light" data-aos="fade-up" data-aos-delay="100">Dream Sky</h2>
+    <p class="dreamsky__hint" data-aos="fade-up" data-aos-delay="150">Tap a star to reveal a little message.</p>
+    <div class="dreamsky__sky" id="dreamSky"></div>
+  </section>
+
+  <!-- ============ BIRTHDAY CAKE ============ -->
+  <section id="cake" class="cake">
+    <p class="eyebrow" data-aos="fade-up">One More Tradition</p>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Make A Wish</h2>
+
+    <div class="cake__scene" data-aos="zoom-in" data-aos-delay="150">
+      <div class="cake__smoke" id="cakeSmoke" aria-hidden="true"></div>
+      <div class="cake__candles" id="cakeCandles">
+        <div class="candle"><div class="candle__flame"></div></div>
+        <div class="candle"><div class="candle__flame"></div></div>
+        <div class="candle"><div class="candle__flame"></div></div>
+      </div>
+      <div class="cake__body">
+        <div class="cake__layer cake__layer--top"></div>
+        <div class="cake__drip"></div>
+        <div class="cake__layer cake__layer--bottom"></div>
+        <div class="cake__plate"></div>
+      </div>
+    </div>
+
+    <button class="btn btn--gold cake__cta" id="blowBtn">🎂 Blow The Candles</button>
+    <p class="cake__wish" id="cakeWishText">Make A Wish ❤️</p>
+  </section>
+
+  <!-- ============ FINAL SURPRISE ============ -->
+  <section id="final" class="final">
+    <div class="final__heart" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
+    <p class="final__typed" id="finalTyped"></p>
+    <div class="final__message" id="finalMessage">
+      <h2>Happy Birthday Once Again ❤️</h2>
+      <p>Thank you for every memory.<br>
+         Thank you for every smile.<br>
+         Thank you for making life beautiful.</p>
+      <p>May you always stay happy.<br>
+         May your dreams come true.<br>
+         You deserve every happiness in this world.</p>
+      <p>I will always wish the best for you.<br>Happy Birthday My Princess.</p>
+      <p class="final__signoff">❤️ Forever &amp; Always ❤️</p>
+    </div>
+  </section>
+
+  <!-- ============ GRAND FINALE ============ -->
+  <section id="finale" class="finale">
+    <div class="finale__balloons" id="finaleBalloons" aria-hidden="true"></div>
+    <h2 class="finale__end">THE END</h2>
+    <p class="finale__made">Made With Endless Love ❤️</p>
+    <p class="finale__for">Especially For</p>
+    <p class="finale__name">❤️ Abhiiiiii ❤️</p>
+
+    <footer class="footer">
+      <p>Designed with love.</p>
+      <p>Created only for Abhiiiiii.</p>
+      <p>Happy Birthday ❤️</p>
+    </footer>
+  </section>
+
+</main>
+
+<!-- ================= LIBRARIES (CDN) ================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
